@@ -1,15 +1,19 @@
-# Oru Maker Contributor & Agent Guidance
+# Oru Maker Core Contributor & Agent Guidance
 
-Oru Maker is the cross-platform authoring packager, Astro importer/auditor, starter-template toolkit, and static subscription feed publisher for `.oru` interactive books (**Rust** core + **CLI**, **TUI**, and **Tauri v2 GUI** adapters, plus the optional `@oru/astro` component kit). Reading, library management, sidecar user annotations, and BYOK AI translation belong exclusively to the companion repository **[Oru-Viewer](https://github.com/seyalco/Oru-Viewer)**.
+**Oru Maker Core** is the headless **Rust** packaging engine (`crates/oru-format`, `crates/oru-maker-core`), scriptable **CLI** (`crates/oru-maker-cli`), interactive **TUI** (`crates/oru-maker-tui`), and optional **`@oru/astro`** component kit for `.oru` interactive books.
+
+**Strict Repository Boundaries:**
+- **Do NOT build a desktop GUI inside this repository.** Visual book authoring, local media uploads, non-technical writing workflows, and standalone desktop UX belong exclusively to **[Oru-Studio](https://github.com/seyalco/Oru-Studio)**, which consumes `oru-maker-core` as its packaging engine.
+- Reading, library management, sidecar user annotations, and BYOK AI translation belong exclusively to **[Oru-Viewer](https://github.com/seyalco/Oru-Viewer)**.
 
 Before changing architecture, packaging rules, adapter boundaries, Astro project discovery, or feed schemas, read **[docs/foundation/](docs/foundation/README.md)** and **[docs/format-spec.md](docs/format-spec.md)**. If a proposed change conflicts with a recorded foundation decision, state the conflict explicitly and update that decision file in the same change—never bypass it silently.
 
 ## Non-Negotiable Architectural Invariants
 
-1. **One Core, Three Thin Adapters (`CLI` / `TUI` / `GUI`):**
+1. **Pure Headless Core + Thin CLI & TUI Adapters:**
    - Keep all domain operations—Astro project inspection, build orchestration, offline search indexing, asset/font/link auditing, `manifest.json` synthesis and validation, deterministic `.oru` ZIP packaging, `--single-html` bundling, and `oru-feed.json` updates—inside `crates/oru-maker-core`.
-   - The CLI (`crates/oru-maker-cli`), TUI (`crates/oru-maker-tui`), and GUI (`apps/maker-gui`) must call the exact same core APIs and structured diagnostic types. Never duplicate packaging or validation logic inside UI event handlers.
-   - Every CLI subcommand must support `--json` structured output and deterministic exit codes so CI workflows and AI coding agents can automate builds safely without screen-scraping.
+   - `crates/oru-maker-cli` and `crates/oru-maker-tui` must remain thin adapters calling `oru-maker-core` with zero duplicated domain logic.
+   - Every CLI subcommand must support `--json` structured output and deterministic exit codes so CI workflows, downstream GUIs (`Oru-Studio`), and AI coding agents can automate builds reliably.
 
 2. **Standard Astro Source of Truth (Zero Proprietary Lock-In):**
    - An Oru project is always a standard Astro project (`package.json`, `astro.config.*`, `src/`) that runs unmodified with `astro dev` and `astro build` in any web browser.

@@ -1,14 +1,17 @@
-# Oru Maker
+# Oru Maker Core
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg?style=flat-square)](LICENSE)
 [![Format: .oru v1](https://img.shields.io/badge/Format-.oru%20v1-0ea5e9?style=flat-square)](docs/format-spec.md)
-[![Companion: Oru Viewer](https://img.shields.io/badge/Companion-Oru--Viewer-6366f1?style=flat-square)](https://github.com/seyalco/Oru-Viewer)
+[![Desktop Studio: Oru Studio](https://img.shields.io/badge/Studio-Oru--Studio-10b981?style=flat-square)](https://github.com/seyalco/Oru-Studio)
+[![Reader: Oru Viewer](https://img.shields.io/badge/Reader-Oru--Viewer-6366f1?style=flat-square)](https://github.com/seyalco/Oru-Viewer)
 
-> **Import any Astro project and package it into a stream-ready `.oru` interactive book, standalone `.html` export, and serverless `oru-feed.json` subscription feed — via CLI, TUI, or GUI.**
+> **Headless Rust core library, CLI (`--json`), TUI (`ratatui`), and `@oru/astro` kit that turn Astro projects into stream-ready `.oru` interactive books, standalone `.html` exports, and static `oru-feed.json` subscription feeds.**
 
-**Oru Maker** is the permissive, open-source (**Apache-2.0**) authoring packager, validator, template studio, and feed publisher for the **Oru (`.oru`)** interactive document ecosystem. Rather than locking writers and educators into a proprietary markup language or bloated desktop word processor, Oru Maker builds directly on **standard Astro static sites**—letting creators craft interactive courses, serialized novels, and multilingual wikis with full web expressiveness and ship them as a single shareable file.
+**Oru Maker Core** is the permissive, open-source (**Apache-2.0**) packaging engine and command-line/terminal toolchain for the **Oru (`.oru`)** interactive document ecosystem. It intentionally contains **no desktop GUI**—keeping the core library, CLI, and TUI razor-focused, fast, and easy to embed into CI pipelines, AI coding workflows, or dedicated visual authoring apps.
 
-Companion cross-platform reader: **[Oru Viewer](https://github.com/seyalco/Oru-Viewer)** (Linux, Windows, macOS, Android, and iOS).
+Companion repositories in the Oru ecosystem:
+- **[Oru Studio](https://github.com/seyalco/Oru-Studio)** — Zero-friction standalone desktop authoring app & hackable base Astro book template for non-technical creators (powered by `Oru-Maker-Core`).
+- **[Oru Viewer](https://github.com/seyalco/Oru-Viewer)** — Cross-platform reader & subscription library for Linux, Windows, macOS, Android, and iOS.
 
 ---
 
@@ -30,10 +33,10 @@ Read the full background in **[The Story & Philosophy Behind Oru Maker](docs/sto
 
 ## Core Capabilities
 
-- **One Core Engine, Three Interfaces (`CLI` + `TUI` + `GUI`):**
+- **Headless Rust Core + CLI + TUI (`oru-maker-core`):**
+  - **Rust Library (`crates/oru-maker-core` + `crates/oru-format`):** Embeddable packaging, Astro inspection, offline auditing, and feed publishing engine consumed directly by **[Oru Studio](https://github.com/seyalco/Oru-Studio)** and third-party tools.
   - **CLI (`oru-maker`):** Scriptable commands with `--json` output for CI/CD pipelines, GitHub Actions, and AI coding agents.
-  - **TUI (`oru-maker tui`):** Fast, keyboard-driven terminal dashboard (`ratatui`) for importing Astro projects, inspecting asset/network audits, bumping editions, and building `.oru` releases.
-  - **GUI (`Oru Maker Studio`):** Lightweight cross-platform visual studio (**Tauri v2**) for creators who prefer importing an Astro folder, editing book metadata/covers/TOC visually, previewing live, and exporting `.oru` + subscription feeds with one click.
+  - **TUI (`oru-maker tui`):** Fast, keyboard-driven terminal dashboard (`ratatui`) for importing Astro projects, inspecting asset/network audits, and building `.oru` releases.
 - **Zero Lock-In Astro Workflow:** Your source of truth remains a 100% standard Astro repository (`astro.config.*`, MDX, CSS/Tailwind, islands). It always previews cleanly in any browser via `astro dev`.
 - **Stream-Optimized, Deterministic `.oru` Packaging:** Compresses text/markup/SVG with `Deflate` while storing already-compressed media and fonts (`.woff2`, `.webp`, `.avif`, `.mp4`, `.opus`) with `STORE` (`0` compression) and normalized metadata—enabling instant zero-extract `HTTP 206` streaming in **Oru Viewer** and reproducible `SHA-256` hashes.
 - **Optional Single-File HTML Export (`--single-html`):** Inline CSS, scripts, images, and subset fonts into a single `.html` file for lightweight handouts and instant browser sharing.

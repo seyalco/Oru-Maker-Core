@@ -6,16 +6,13 @@ members = [
     "crates/oru-maker-tui",
     "crates/oru-maker-cli",
 ]
-exclude = [
-    "apps/maker-gui/src-tauri",
-]
 
 [workspace.package]
 version = "0.1.0"
 edition = "2021"
 license = "Apache-2.0"
-repository = "https://github.com/seyalco/Oru-Maker"
-homepage = "https://github.com/seyalco/Oru-Maker"
+repository = "https://github.com/seyalco/Oru-Maker-Core"
+homepage = "https://github.com/seyalco/Oru-Maker-Core"
 authors = ["Seyal Zavira <seyal@seyalcraft.net>"]
 
 [workspace.dependencies]
