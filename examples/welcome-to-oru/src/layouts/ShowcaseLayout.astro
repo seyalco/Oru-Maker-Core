@@ -1,0 +1,121 @@
+---
+import ThemeToggle from '@oru/astro/ThemeToggle.astro';
+
+interface Props {
+  title: string;
+  lang: string;
+  dir: 'rtl' | 'ltr';
+  switchHref: string;
+  switchLabel: string;
+  nextHref?: string;
+  nextLabel?: string;
+}
+const { title, lang, dir, switchHref, switchLabel, nextHref, nextLabel } = Astro.props;
+---
+<!doctype html>
+<html lang={lang} dir={dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <style is:global>
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --fg: #0f172a;
+        --muted: #475569;
+        --accent: #4f46e5;
+        --border: #e2e8f0;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #0b1120;
+          --surface: #111827;
+          --fg: #e2e8f0;
+          --muted: #94a3b8;
+          --accent: #818cf8;
+          --border: #1e293b;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #0b1120;
+        --surface: #111827;
+        --fg: #e2e8f0;
+        --muted: #94a3b8;
+        --accent: #818cf8;
+        --border: #1e293b;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font-family: var(--oru-font-sans, "Vazirmatn", "Inter", system-ui, -apple-system, sans-serif);
+        line-height: 1.9;
+      }
+      main {
+        max-inline-size: 48rem;
+        margin-inline: auto;
+        padding: 1.75rem 1.25rem 4rem;
+      }
+      header.book-bar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+        padding-block-end: 0.9rem;
+        margin-block-end: 1.8rem;
+        border-block-end: 1px solid var(--border);
+      }
+      header.book-bar nav {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+      a { color: var(--accent); }
+      .hero-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 1rem;
+        padding: 1.35rem 1.5rem;
+        margin-block: 1.25rem;
+      }
+      .unlocked-box {
+        border: 1px dashed #16a34a;
+        background: rgba(22, 163, 74, 0.08);
+        border-radius: 0.85rem;
+        padding: 1rem 1.2rem;
+        margin-block: 1rem;
+      }
+      footer.book-nav {
+        margin-block-start: 2.5rem;
+        padding-block-start: 1.25rem;
+        border-block-start: 1px solid var(--border);
+        display: flex;
+        justify-content: flex-end;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header class="book-bar">
+        <strong>{title}</strong>
+        <nav>
+          <a href={switchHref}>{switchLabel}</a>
+          <ThemeToggle label={lang === 'fa' ? 'تغییر تم' : 'Theme'} />
+        </nav>
+      </header>
+      <slot />
+      {nextHref && nextLabel && (
+        <footer class="book-nav">
+          <a href={nextHref}>{nextLabel}</a>
+        </footer>
+      )}
+    </main>
+    <script is:inline>
+      if (window.oru?.reportProgress) {
+        window.oru.reportProgress({ route: location.pathname, percent: 50 });
+      }
+    </script>
+  </body>
+</html>

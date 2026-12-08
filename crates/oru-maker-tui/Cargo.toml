@@ -1,0 +1,13 @@
+[package]
+name = "oru-maker-tui"
+description = "Interactive ratatui terminal dashboard for Oru Maker."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+oru-format.workspace = true
+oru-maker-core.workspace = true
+ratatui.workspace = true
+crossterm.workspace = true

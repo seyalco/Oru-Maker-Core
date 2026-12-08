@@ -1,0 +1,41 @@
+---
+interface Props {
+  href: string;
+  preview: string;
+}
+const { href, preview } = Astro.props;
+---
+<a class="oru-wikilink" href={href} data-preview={preview}>
+  <slot />
+  <span class="oru-wikitip" role="tooltip">{preview}</span>
+</a>
+
+<style>
+  .oru-wikilink {
+    position: relative;
+    text-decoration: underline dotted;
+    text-underline-offset: 0.22em;
+    color: var(--accent, #4f46e5);
+  }
+  .oru-wikitip {
+    display: none;
+    position: absolute;
+    inset-block-end: calc(100% + 0.45rem);
+    inset-inline-start: 0;
+    inline-size: min(19rem, 75vw);
+    padding: 0.6rem 0.8rem;
+    border-radius: 0.6rem;
+    background: var(--surface, #ffffff);
+    color: var(--fg, #0f172a);
+    border: 1px solid var(--border, #cbd5e1);
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16);
+    font-size: 0.85rem;
+    line-height: 1.5;
+    z-index: 20;
+    pointer-events: none;
+  }
+  .oru-wikilink:hover .oru-wikitip,
+  .oru-wikilink:focus-visible .oru-wikitip {
+    display: block;
+  }
+</style>

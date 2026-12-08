@@ -1,0 +1,53 @@
+---
+import ShowcaseLayout from '../../layouts/ShowcaseLayout.astro';
+import Quiz from '@oru/astro/Quiz.astro';
+import Spoiler from '@oru/astro/Spoiler.astro';
+import CodeBlock from '@oru/astro/CodeBlock.astro';
+import WikiLink from '@oru/astro/WikiLink.astro';
+---
+<ShowcaseLayout
+  title="Chapter 1: Why Oru?"
+  lang="en"
+  dir="ltr"
+  switchHref="../fa/index.html"
+  switchLabel="نسخه فارسی"
+  nextHref="./architecture/index.html"
+  nextLabel="Chapter 2: Architecture & Feeds →"
+>
+  <h1>Welcome to Oru Interactive Books</h1>
+  <p>
+    This showcase book is compiled from a standard <WikiLink href="./architecture/index.html" preview="Astro compiles MDX and interactive islands into fast, reflowable static web assets.">Astro</WikiLink>
+    project and packaged into a single portable <code>.oru</code> archive for offline desktop and mobile reading.
+  </p>
+
+  <section class="hero-card">
+    <h2>1. Interactive Spoiler</h2>
+    <p>
+      Click the blurred passage to reveal it:
+      <Spoiler label="Reveal answer">Oru Viewer streams .oru archives directly from the ZIP central directory with zero temp extraction!</Spoiler>
+    </p>
+  </section>
+
+  <Quiz
+    id="en-core-concept"
+    question="2. Interactive Quiz (persisted via window.oru): Why are media and woff2 fonts packed with STORE inside .oru?"
+    correctIndex={1}
+    unlockTargetId="en-bonus-note"
+    options={[
+      { label: 'To make archives larger', explanation: 'Media and woff2 fonts are already compressed.' },
+      { label: 'To allow instant HTTP 206 byte-range streaming without unpacking to disk', explanation: 'Correct! Oru Viewer seeks straight to byte offsets inside the immutable archive.' },
+      { label: 'Because ZIP cannot compress HTML', explanation: 'HTML, CSS, JS, JSON, and SVG are compressed with Deflate.' }
+    ]}
+  />
+
+  <div id="en-bonus-note" class="unlocked-box" hidden>
+    <strong>Unlocked Note:</strong> Well done! Your answer was saved via <code>window.oru</code> without ever modifying the immutable <code>.oru</code> file.
+  </div>
+
+  <h2>3. One-Click Copyable Code</h2>
+  <CodeBlock
+    lang="bash"
+    copyLabel="Copy"
+    code={`oru-maker pack ./examples/welcome-to-oru -o welcome-to-oru.oru --single-html welcome.html`}
+  />
+</ShowcaseLayout>

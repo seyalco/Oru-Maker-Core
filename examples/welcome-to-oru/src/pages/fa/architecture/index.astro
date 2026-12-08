@@ -1,0 +1,24 @@
+---
+import ShowcaseLayout from '../../../layouts/ShowcaseLayout.astro';
+import CodeBlock from '@oru/astro/CodeBlock.astro';
+---
+<ShowcaseLayout
+  title="فصل ۲: معماری و سابسکرایب"
+  lang="fa"
+  dir="rtl"
+  switchHref="../../en/architecture/index.html"
+  switchLabel="English Edition"
+  nextHref="../index.html"
+  nextLabel="→ بازگشت به فصل ۱"
+>
+  <h1>معماری تک‌فایلی و لینک‌های سابسکرایب</h1>
+  <p>
+    هر نویسنده یا مدرس می‌تواند فایل‌های <code>.oru</code> خود را در کنار یک فایل استاتیک
+    <code>oru-feed.json</code> روی GitHub Pages یا هر هاست استاتیکی منتشر کند.
+  </p>
+  <CodeBlock
+    lang="bash"
+    copyLabel="کپی"
+    code={`oru-maker feed update --feed oru-feed.json --download-url https://example.org/welcome.oru ./welcome-to-oru.oru`}
+  />
+</ShowcaseLayout>

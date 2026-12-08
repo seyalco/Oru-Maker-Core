@@ -1,0 +1,19 @@
+[package]
+name = "oru-maker-cli"
+description = "CLI and TUI entry point for Oru Maker (Apache-2.0)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "oru-maker"
+path = "src/main.rs"
+
+[dependencies]
+oru-format.workspace = true
+oru-maker-core.workspace = true
+oru-maker-tui.workspace = true
+clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true

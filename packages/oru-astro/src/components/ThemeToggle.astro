@@ -1,0 +1,38 @@
+---
+interface Props {
+  label?: string;
+}
+const { label = 'Theme' } = Astro.props;
+---
+<button type="button" class="oru-theme-toggle" data-oru-theme-toggle>{label}</button>
+
+<style>
+  .oru-theme-toggle {
+    background: transparent;
+    color: inherit;
+    border: 1px solid var(--border, #cbd5e1);
+    border-radius: 0.5rem;
+    padding: 0.3rem 0.75rem;
+    cursor: pointer;
+    font: inherit;
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const apply = (theme) => document.documentElement.setAttribute('data-theme', theme);
+    if (window.oru?.getTheme) {
+      window.oru.getTheme().then(apply);
+      window.oru.onThemeChange(apply);
+    }
+    document.querySelectorAll('[data-oru-theme-toggle]').forEach((btn) => {
+      if (btn.dataset.bound === '1') return;
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme');
+        const dark = cur ? cur === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        apply(dark ? 'light' : 'dark');
+      });
+    });
+  })();
+</script>

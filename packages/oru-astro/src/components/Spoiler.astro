@@ -1,0 +1,42 @@
+---
+interface Props {
+  label?: string;
+}
+const { label = 'Click to reveal' } = Astro.props;
+---
+<span class="oru-spoiler" role="button" tabindex="0" aria-label={label} title={label}>
+  <slot />
+</span>
+
+<style>
+  .oru-spoiler {
+    display: inline-block;
+    padding-inline: 0.35rem;
+    border-radius: 0.35rem;
+    background: rgba(100, 116, 139, 0.22);
+    filter: blur(6px);
+    cursor: pointer;
+    user-select: none;
+    transition: filter 0.2s ease, background-color 0.2s ease;
+  }
+  .oru-spoiler.revealed {
+    filter: none;
+    background: rgba(79, 70, 229, 0.12);
+    user-select: auto;
+  }
+</style>
+
+<script is:inline>
+  document.querySelectorAll('.oru-spoiler').forEach((el) => {
+    if (el.dataset.bound === '1') return;
+    el.dataset.bound = '1';
+    const toggle = () => el.classList.toggle('revealed');
+    el.addEventListener('click', toggle);
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggle();
+      }
+    });
+  });
+</script>

@@ -1,0 +1,15 @@
+{
+  "name": "welcome-to-oru",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@oru/astro": "file:../../packages/oru-astro",
+    "astro": "^5.7.0"
+  }
+}

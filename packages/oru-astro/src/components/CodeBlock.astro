@@ -1,0 +1,66 @@
+---
+interface Props {
+  code: string;
+  lang?: string;
+  copyLabel?: string;
+}
+const { code, lang = 'text', copyLabel = 'Copy' } = Astro.props;
+---
+<div class="oru-codeblock" dir="ltr">
+  <div class="oru-codebar">
+    <span class="oru-codelang">{lang}</span>
+    <button type="button" class="oru-copy-btn" data-copy-text={code}>{copyLabel}</button>
+  </div>
+  <pre><code>{code}</code></pre>
+</div>
+
+<style>
+  .oru-codeblock {
+    border-radius: 0.75rem;
+    overflow: hidden;
+    border: 1px solid #1e293b;
+    background: #0f172a;
+    color: #e2e8f0;
+    margin-block: 1rem;
+  }
+  .oru-codebar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.4rem 0.85rem;
+    background: #1e293b;
+    font-size: 0.8rem;
+  }
+  .oru-copy-btn {
+    background: #334155;
+    color: #f8fafc;
+    border: none;
+    border-radius: 0.4rem;
+    padding: 0.25rem 0.65rem;
+    cursor: pointer;
+    font: inherit;
+  }
+  .oru-codeblock pre {
+    margin: 0;
+    padding: 0.9rem 1rem;
+    overflow-x: auto;
+    font-family: var(--oru-font-mono, ui-monospace, monospace);
+    font-size: 0.9rem;
+  }
+</style>
+
+<script is:inline>
+  document.querySelectorAll('.oru-copy-btn').forEach((btn) => {
+    if (btn.dataset.bound === '1') return;
+    btn.dataset.bound = '1';
+    btn.addEventListener('click', async () => {
+      const text = btn.dataset.copyText || '';
+      try {
+        await navigator.clipboard.writeText(text);
+        const orig = btn.textContent;
+        btn.textContent = '✓';
+        setTimeout(() => (btn.textContent = orig), 1200);
+      } catch {}
+    });
+  });
+</script>

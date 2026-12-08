@@ -1,0 +1,28 @@
+{
+  "id": "net.seyalcraft.books.welcome-to-oru",
+  "title": "خوش آمدید به Oru — Welcome to Oru",
+  "subtitle": "Interactive Astro Book Showcase",
+  "description": "Bilingual (Persian RTL + English LTR) interactive reference book demonstrating .oru v1 streaming, quizzes, spoilers, copyable code, wiki hover previews, and dark/light themes.",
+  "authors": [
+    { "name": "Oru Project", "url": "https://github.com/seyalco/Oru-Maker" }
+  ],
+  "license": "CC-BY-4.0",
+  "edition": "1.0.0",
+  "default_locale": "fa",
+  "reading_mode": "continuous",
+  "entry": "site/fa/index.html",
+  "cover": "cover.svg",
+  "locales": {
+    "fa": { "label": "فارسی", "dir": "rtl", "entry": "site/fa/index.html" },
+    "en": { "label": "English", "dir": "ltr", "entry": "site/en/index.html" }
+  },
+  "toc": [
+    { "title": "فصل ۱: چرا Oru؟", "locale": "fa", "path": "site/fa/index.html", "children": [] },
+    { "title": "فصل ۲: معماری و سابسکرایب", "locale": "fa", "path": "site/fa/architecture/index.html", "children": [] },
+    { "title": "Chapter 1: Why Oru?", "locale": "en", "path": "site/en/index.html", "children": [] },
+    { "title": "Chapter 2: Architecture & Feeds", "locale": "en", "path": "site/en/architecture/index.html", "children": [] }
+  ],
+  "permissions": {
+    "network": []
+  }
+}

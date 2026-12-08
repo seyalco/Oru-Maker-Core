@@ -1,0 +1,135 @@
+---
+interface QuizOption {
+  label: string;
+  explanation?: string;
+}
+
+interface Props {
+  id: string;
+  question: string;
+  options: QuizOption[];
+  correctIndex: number;
+  unlockTargetId?: string;
+}
+
+const { id, question, options, correctIndex, unlockTargetId } = Astro.props;
+---
+<section
+  class="oru-quiz"
+  data-oru-quiz={id}
+  data-correct-index={String(correctIndex)}
+  data-unlock-target={unlockTargetId ?? ''}
+>
+  <h3 class="oru-quiz-q">{question}</h3>
+  <div class="oru-quiz-options">
+    {options.map((opt, idx) => (
+      <button
+        type="button"
+        class="oru-quiz-opt"
+        data-idx={String(idx)}
+        data-exp={opt.explanation ?? ''}
+      >
+        {opt.label}
+      </button>
+    ))}
+  </div>
+  <p class="oru-quiz-feedback" aria-live="polite"></p>
+</section>
+
+<style>
+  .oru-quiz {
+    border: 1px solid var(--border, #cbd5e1);
+    border-radius: 0.9rem;
+    padding: 1.15rem 1.25rem;
+    margin-block: 1.25rem;
+    background: var(--surface, #ffffff);
+  }
+  .oru-quiz-q {
+    margin-block: 0 0.9rem;
+    font-size: 1.05rem;
+  }
+  .oru-quiz-options {
+    display: grid;
+    gap: 0.55rem;
+  }
+  .oru-quiz-opt {
+    text-align: start;
+    padding: 0.65rem 0.95rem;
+    border-radius: 0.65rem;
+    border: 1px solid var(--border, #cbd5e1);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .oru-quiz-opt:hover {
+    border-color: var(--accent, #4f46e5);
+  }
+  .oru-quiz-opt.correct {
+    border-color: #16a34a;
+    background: rgba(22, 163, 74, 0.14);
+  }
+  .oru-quiz-opt.wrong {
+    border-color: #dc2626;
+    background: rgba(220, 38, 38, 0.14);
+  }
+  .oru-quiz-feedback {
+    margin-block: 0.75rem 0;
+    font-size: 0.93rem;
+    color: var(--muted, #475569);
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const storeGet = async (key) => {
+      if (window.oru?.getState) return window.oru.getState(key);
+      try { return JSON.parse(localStorage.getItem('oru:quiz:' + key) || 'null'); } catch { return null; }
+    };
+    const storeSet = async (key, val) => {
+      if (window.oru?.setState) return window.oru.setState(key, val);
+      localStorage.setItem('oru:quiz:' + key, JSON.stringify(val));
+    };
+
+    document.querySelectorAll('[data-oru-quiz]').forEach(async (root) => {
+      if (root.dataset.bound === '1') return;
+      root.dataset.bound = '1';
+      const id = root.dataset.oruQuiz;
+      const correctIdx = Number(root.dataset.correctIndex);
+      const unlockId = root.dataset.unlockTarget;
+      const feedback = root.querySelector('.oru-quiz-feedback');
+      const buttons = Array.from(root.querySelectorAll('.oru-quiz-opt'));
+
+      const applyChoice = (idx) => {
+        buttons.forEach((b, i) => {
+          b.classList.remove('correct', 'wrong');
+          if (i === idx) b.classList.add(i === correctIdx ? 'correct' : 'wrong');
+        });
+        const chosen = buttons[idx];
+        const exp = chosen?.dataset.exp || '';
+        const isCorrect = idx === correctIdx;
+        if (feedback) {
+          feedback.textContent = (isCorrect ? '✓ ' : '✗ ') + (exp || (isCorrect ? 'Correct!' : 'Try again.'));
+        }
+        if (isCorrect && unlockId) {
+          const target = document.getElementById(unlockId);
+          if (target) target.removeAttribute('hidden');
+        }
+      };
+
+      const saved = await storeGet('quiz:' + id);
+      if (saved && typeof saved.selected === 'number') {
+        applyChoice(saved.selected);
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const idx = Number(btn.dataset.idx);
+          applyChoice(idx);
+          await storeSet('quiz:' + id, { selected: idx, solved: idx === correctIdx });
+        });
+      });
+    });
+  })();
+</script>

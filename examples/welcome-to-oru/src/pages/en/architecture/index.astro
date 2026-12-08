@@ -1,0 +1,23 @@
+---
+import ShowcaseLayout from '../../../layouts/ShowcaseLayout.astro';
+import CodeBlock from '@oru/astro/CodeBlock.astro';
+---
+<ShowcaseLayout
+  title="Chapter 2: Architecture & Feeds"
+  lang="en"
+  dir="ltr"
+  switchHref="../../fa/architecture/index.html"
+  switchLabel="نسخه فارسی"
+  nextHref="../index.html"
+  nextLabel="← Back to Chapter 1"
+>
+  <h1>Single-File Architecture & Serverless Feeds</h1>
+  <p>
+    Publish your <code>.oru</code> releases alongside a static <code>oru-feed.json</code> on GitHub Pages, Cloudflare R2, or any static host—readers get verified <code>SHA-256</code> updates while keeping all highlights and notes intact.
+  </p>
+  <CodeBlock
+    lang="bash"
+    copyLabel="Copy"
+    code={`oru-maker feed update --feed oru-feed.json --download-url https://example.org/welcome.oru ./welcome-to-oru.oru`}
+  />
+</ShowcaseLayout>

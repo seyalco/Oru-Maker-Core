@@ -1,0 +1,53 @@
+---
+import ShowcaseLayout from '../../layouts/ShowcaseLayout.astro';
+import Quiz from '@oru/astro/Quiz.astro';
+import Spoiler from '@oru/astro/Spoiler.astro';
+import CodeBlock from '@oru/astro/CodeBlock.astro';
+import WikiLink from '@oru/astro/WikiLink.astro';
+---
+<ShowcaseLayout
+  title="فصل ۱: چرا Oru؟"
+  lang="fa"
+  dir="rtl"
+  switchHref="../en/index.html"
+  switchLabel="English Edition"
+  nextHref="./architecture/index.html"
+  nextLabel="فصل ۲: معماری و سابسکرایب ←"
+>
+  <h1>خوش آمدید به کتاب تعاملی Oru</h1>
+  <p>
+    این کتاب نمونه با <WikiLink href="./architecture/index.html" preview="آسترو یک فریم‌ورک استاتیک سریع است که محتوای تعاملی را بدون بار اضافی کامپایل می‌کند.">Astro</WikiLink>
+    تولید شده و در یک فایل واحد <code>.oru</code> بسته‌بندی شده است تا هم روی دسکتاپ و هم موبایل با چیدمان شناور (Reflowable) و کاملاً آفلاین خوانده شود.
+  </p>
+
+  <section class="hero-card">
+    <h2>۱. اسپویلر تعاملی</h2>
+    <p>
+      برای مشاهده پاسخ پنهان‌شده، روی متن تار زیر کلیک کنید:
+      <Spoiler label="نمایش پاسخ">فایل .oru بدون اکسترکت روی دیسک و با پشتیبانی HTTP 206 پخش می‌شود!</Spoiler>
+    </p>
+  </section>
+
+  <Quiz
+    id="fa-core-concept"
+    question="۲. آزمون تعاملی (با ذخیره خودکار در Oru Viewer): چرا فایل‌های ویدیو و فونت در .oru با حالت STORE ذخیره می‌شوند؟"
+    correctIndex={1}
+    unlockTargetId="fa-bonus-note"
+    options={[
+      { label: 'برای اینکه حجم فایل بیشتر شود', explanation: 'فونت‌های woff2 و ویدیوهای mp4 خودشان از قبل فشرده هستند.' },
+      { label: 'برای استریم آنی (HTTP 206) بدون نیاز به اکسترکت کردن کل کتاب روی دیسک', explanation: 'دقیقاً! Oru Viewer مستقیماً از روی آفست بایت داخل ZIP ویدیو را استریم می‌کند.' },
+      { label: 'چون فرمت ZIP از Deflate پشتیبانی نمی‌کند', explanation: 'متن‌ها و HTML با Deflate فشرده می‌شوند تا حجم کل کتاب کوچک بماند.' }
+    ]}
+  />
+
+  <div id="fa-bonus-note" class="unlocked-box" hidden>
+    <strong>بخش بازشده:</strong> عالی! پاسخ شما به‌صورت خودکار در حافظه جانبی Oru Viewer ذخیره شد (بدون تغییر دادن فایل اصلی <code>.oru</code>).
+  </div>
+
+  <h2>۳. بلوک کد با کپی یک‌کلیکه</h2>
+  <CodeBlock
+    lang="bash"
+    copyLabel="کپی"
+    code={`oru-maker pack ./examples/welcome-to-oru -o welcome-to-oru.oru --single-html welcome.html`}
+  />
+</ShowcaseLayout>

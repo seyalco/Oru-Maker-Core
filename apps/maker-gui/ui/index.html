@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en" dir="auto">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Oru Maker Studio</title>
+    <style>
+      :root {
+        --bg: #0b1120;
+        --surface: #111827;
+        --fg: #e2e8f0;
+        --muted: #94a3b8;
+        --accent: #6366f1;
+        --border: #1e293b;
+      }
+      body {
+        margin: 0;
+        font-family: "Vazirmatn", "Inter", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--fg);
+      }
+      main {
+        max-inline-size: 56rem;
+        margin-inline: auto;
+        padding: 2rem 1.5rem;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 1rem;
+        padding: 1.25rem;
+        margin-block: 1rem;
+      }
+      label { display: block; margin-block: 0.6rem 0.25rem; color: var(--muted); font-size: 0.9rem; }
+      input[type="text"] {
+        inline-size: 100%;
+        box-sizing: border-box;
+        padding: 0.65rem 0.8rem;
+        border-radius: 0.55rem;
+        border: 1px solid var(--border);
+        background: #020617;
+        color: var(--fg);
+        font: inherit;
+      }
+      .row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-block-start: 1rem; }
+      button {
+        background: var(--accent);
+        color: #fff;
+        border: none;
+        border-radius: 0.55rem;
+        padding: 0.6rem 1.1rem;
+        font: inherit;
+        cursor: pointer;
+      }
+      pre {
+        background: #020617;
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        padding: 1rem;
+        overflow-x: auto;
+        font-size: 0.85rem;
+        direction: ltr;
+        text-align: left;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Oru Maker Studio</h1>
+      <p style="color:var(--muted);">Import any Astro static project, audit offline assets, and package deterministic <code>.oru</code> books &amp; standalone HTML exports.</p>
+
+      <section class="card">
+        <label for="projectDir">Astro Project Directory</label>
+        <input id="projectDir" type="text" placeholder="/path/to/my-astro-book" />
+
+        <label for="outputOru">Output .oru File</label>
+        <input id="outputOru" type="text" placeholder="/path/to/output/book.oru" />
+
+        <label for="singleHtml">Optional Single-File HTML Export</label>
+        <input id="singleHtml" type="text" placeholder="(optional) /path/to/output/book.html" />
+
+        <div class="row">
+          <label style="margin:0;display:flex;gap:0.4rem;align-items:center;">
+            <input id="skipBuild" type="checkbox" /> Skip Astro build (use existing dist/)
+          </label>
+        </div>
+
+        <div class="row">
+          <button id="inspectBtn" type="button">Inspect Project</button>
+          <button id="packBtn" type="button">Pack .oru Archive</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 style="margin-top:0;">Diagnostics &amp; Output</h2>
+        <pre id="output">Ready. Enter an Astro project path above.</pre>
+      </section>
+    </main>
+
+    <script>
+      const out = document.getElementById('output');
+      const invoke = window.__TAURI__?.core?.invoke;
+
+      document.getElementById('inspectBtn').addEventListener('click', async () => {
+        if (!invoke) return (out.textContent = 'Run inside Oru Maker Studio desktop app (Tauri v2).');
+        try {
+          const res = await invoke('cmd_inspect_project', {
+            projectDir: document.getElementById('projectDir').value.trim()
+          });
+          out.textContent = JSON.stringify(res, null, 2);
+        } catch (err) {
+          out.textContent = 'Error: ' + err;
+        }
+      });
+
+      document.getElementById('packBtn').addEventListener('click', async () => {
+        if (!invoke) return (out.textContent = 'Run inside Oru Maker Studio desktop app (Tauri v2).');
+        const single = document.getElementById('singleHtml').value.trim();
+        try {
+          const res = await invoke('cmd_pack_project', {
+            projectDir: document.getElementById('projectDir').value.trim(),
+            outputOru: document.getElementById('outputOru').value.trim(),
+            skipBuild: document.getElementById('skipBuild').checked,
+            singleHtmlOut: single || null,
+            allowOrigins: []
+          });
+          out.textContent = JSON.stringify(res, null, 2);
+        } catch (err) {
+          out.textContent = 'Error: ' + err;
+        }
+      });
+    </script>
+  </body>
+</html>

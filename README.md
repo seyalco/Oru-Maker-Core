@@ -58,6 +58,45 @@ flowchart LR
 
 ---
 
+## Quick Start (v0.1)
+
+### Prerequisites
+- **Rust 1.85+** (Cargo)
+- **Node.js 20+** (only needed when building Astro projects directly)
+
+### 1. Build & Package the Bilingual Astro Showcase
+
+```bash
+# Build the included Persian RTL + English LTR interactive Astro showcase
+cd examples/welcome-to-oru && npm install && npm run build && cd ../..
+
+# Package into a deterministic .oru archive + optional standalone single-HTML handout
+cargo run -p oru-maker-cli -- pack ./examples/welcome-to-oru \
+  --skip-build \
+  -o ./out/welcome-to-oru.oru \
+  --single-html ./out/welcome-to-oru.html
+
+# Inspect manifest, Deflate/STORE breakdown, and SHA-256
+cargo run -p oru-maker-cli -- inspect ./out/welcome-to-oru.oru
+
+# Publish or update a static serverless subscription feed (oru-feed.json)
+cargo run -p oru-maker-cli -- feed update \
+  --feed ./out/oru-feed.json \
+  --download-url https://example.org/welcome-to-oru.oru \
+  ./out/welcome-to-oru.oru
+
+# Launch the interactive Terminal UI dashboard
+cargo run -p oru-maker-cli -- tui ./examples/welcome-to-oru
+```
+
+### 2. Scaffold a Brand-New Interactive Book
+
+```bash
+cargo run -p oru-maker-cli -- init ./my-book --template course   # or: novel | wiki
+```
+
+---
+
 ## Repository Documentation Map
 
 | Document | Purpose |
