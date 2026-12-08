@@ -37,4 +37,4 @@ An Astro build produces a `dist/` directory containing dozens or hundreds of HTM
 
 ## 4. Open Tools, Creator Freedom
 
-Oru Maker is released under **GPL-3.0-or-later** to ensure the packaging toolchain, templates, and format remain permanently free and community-owned. Meanwhile, starter templates and minimal guest bridge helpers injected into books carry permissive zero-restriction licensing so authors retain 100% ownership to publish their `.oru` books freely or sell them commercially however they wish.
+Oru Maker, its Rust packaging core, and its `@oru/astro` starter templates are released under the permissive **Apache License 2.0 (`Apache-2.0`)**. Anyone can embed Oru packaging directly into their own publishing pipeline, LMS, or commercial platform, build custom viewers, and sell or share `.oru` books under any terms they choose—backed by Apache-2.0's explicit patent protection.

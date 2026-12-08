@@ -6,8 +6,8 @@ This roadmap tracks engineering milestones from foundation design through the CL
 
 ## M0 — Foundation & Shared Format Contract (Completed)
 
-- [x] Establish project story (`docs/story.md`), one-core / three-adapter architecture (`docs/architecture.md`), and GPL-3.0-or-later licensing.
-- [x] Record foundational Architectural Decision Records (`docs/foundation/001`–`005`).
+- [x] Establish project story (`docs/story.md`), one-core / three-adapter architecture (`docs/architecture.md`), and permissive Apache-2.0 licensing.
+- [x] Record foundational Architectural Decision Records (`docs/foundation/001`–`006`).
 - [x] Define canonical `.oru` v1 container, `manifest.json`, `window.oru` bridge, `--single-html`, and `oru-feed.json` specs (`docs/format-spec.md`) synchronized with **[Oru-Viewer](https://github.com/seyalco/Oru-Viewer)**.
 - [x] Publish contributor & AI agent rules (`AGENTS.md`) and operational skills (`skills/`).
 
@@ -25,7 +25,7 @@ This roadmap tracks engineering milestones from foundation design through the CL
 
 ## M2 — `@oru/astro` Kit, Starter Templates & Feed Publisher
 
-- [ ] Build `packages/oru-astro` (permissively licensed MIT/0BSD runtime helpers so creator books have zero licensing friction):
+- [ ] Build `packages/oru-astro` (Apache-2.0 runtime helpers and Astro components):
   - `window.oru` v1 typed client with automatic `localStorage` fallback in standard browsers.
   - Interactive MDX components: `<Quiz>` (with optional chapter-unlock gating), `<Spoiler>`, `<CodeBlock>` (one-click copy), `<Math>` (KaTeX SVG + copy LaTeX source), `<WikiLink>` (hover/tap preview card), and `<MediaCard>` (audio/video timestamps + external embed wrapper).
 - [ ] Ship three bilingual (`fa` Persian RTL + `en` English LTR) starter templates (`oru-maker init --template course|novel|wiki`) with embedded `Vazirmatn` + `Inter` default typography and native dark/light themes.

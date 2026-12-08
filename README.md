@@ -1,12 +1,12 @@
 # Oru Maker
 
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg?style=flat-square)](LICENSE)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg?style=flat-square)](LICENSE)
 [![Format: .oru v1](https://img.shields.io/badge/Format-.oru%20v1-0ea5e9?style=flat-square)](docs/format-spec.md)
 [![Companion: Oru Viewer](https://img.shields.io/badge/Companion-Oru--Viewer-6366f1?style=flat-square)](https://github.com/seyalco/Oru-Viewer)
 
 > **Import any Astro project and package it into a stream-ready `.oru` interactive book, standalone `.html` export, and serverless `oru-feed.json` subscription feed — via CLI, TUI, or GUI.**
 
-**Oru Maker** is the free, open-source (**GPL-3.0-or-later**) authoring packager, validator, template studio, and feed publisher for the **Oru (`.oru`)** interactive document ecosystem. Rather than locking writers and educators into a proprietary markup language or bloated desktop word processor, Oru Maker builds directly on **standard Astro static sites**—letting creators craft interactive courses, serialized novels, and multilingual wikis with full web expressiveness and ship them as a single shareable file.
+**Oru Maker** is the permissive, open-source (**Apache-2.0**) authoring packager, validator, template studio, and feed publisher for the **Oru (`.oru`)** interactive document ecosystem. Rather than locking writers and educators into a proprietary markup language or bloated desktop word processor, Oru Maker builds directly on **standard Astro static sites**—letting creators craft interactive courses, serialized novels, and multilingual wikis with full web expressiveness and ship them as a single shareable file.
 
 Companion cross-platform reader: **[Oru Viewer](https://github.com/seyalco/Oru-Viewer)** (Linux, Windows, macOS, Android, and iOS).
 
@@ -74,4 +74,4 @@ flowchart LR
 
 ## License
 
-Oru Maker is free software released under the **[GNU General Public License v3.0 or later (GPL-3.0-or-later)](LICENSE)**. Books, templates, and assets packaged with Oru Maker belong entirely to their creators and carry no GPL license obligation on their content.
+Oru Maker, `oru-maker-core`, `@oru/astro`, and its starter templates are released under the permissive **[Apache License 2.0 (Apache-2.0)](LICENSE)**—enabling unrestricted embedding into third-party publishing pipelines, custom tools, and commercial or open-source workflows with explicit patent protection. Books and assets packaged with Oru Maker belong entirely to their creators.

@@ -27,9 +27,9 @@ Before changing architecture, packaging rules, adapter boundaries, Astro project
 5. **First-Class Multilingual & Persian/Arabic RTL Support:**
    - Templates, `@oru/astro` components, TUI/GUI views, and generated `manifest.locales` entries must treat `rtl` (Persian/Arabic, preserving `U+200C` ZWNJ and `<bdi>` isolation) and `ltr` as equal citizens using CSS logical properties and curated default font presets (e.g., `Vazirmatn` + `Inter` + `JetBrains Mono`).
 
-6. **Open Archives & GPL-3.0-or-later:**
+6. **Open Archives & Permissive Apache-2.0 Licensing:**
    - Never add DRM, encryption locks, or code obfuscation to generated `.oru` or `.html` outputs. `oru-maker unpack` and `oru-maker inspect` must always be able to inspect and extract any valid `.oru` file cleanly.
-   - Keep all repository code and dependencies compatible with **GPL-3.0-or-later** (while ensuring starter templates/runtime helpers embedded into user books carry a permissive MIT/0BSD notice so creators can license or sell their books under any terms they choose).
+   - Keep all repository code, `@oru/astro` packages, starter templates, and linked dependencies strictly compatible with **Apache-2.0** (never link GPL/AGPL crates into `oru-maker-core`, so third-party tools and commercial platforms can embed the packaging engine freely).
 
 ## Specialized Workspace Skills
 

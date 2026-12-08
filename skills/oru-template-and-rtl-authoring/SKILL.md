@@ -15,7 +15,7 @@ Read [../../docs/format-spec.md](../../docs/format-spec.md) (Sections 2 & 3) and
 
 1. **Zero-Lock-In Standard Astro:**
    - Every starter template (`course`, `novel`, `wiki`) must run cleanly under plain `astro dev` and `astro build` in any browser without requiring `Oru-Viewer`.
-   - Keep `packages/oru-astro` and `templates/` under permissive `MIT` / `0BSD` licensing so creators face zero copyleft constraints on their published books.
+   - Keep `packages/oru-astro` and `templates/` under the repository's permissive `Apache-2.0` license so creators and platform integrators face zero copyleft constraints on their published books or custom embeds.
 2. **Graceful `window.oru` Capability Bridge:**
    - Route interactive component persistence (`<Quiz>`, chapter-unlock gates, flashcard state) through a single typed client wrapper that uses `window.oru.getState` / `setState` when running inside `Oru-Viewer` and transparently falls back to `localStorage` namespaced by `oru:<book-id>:<key>` in regular browsers.
    - Synchronize native dark/light theme toggles with both `prefers-color-scheme` and `window.oru.getTheme()` / `onThemeChange` so creator themes work standalone and inside the Viewer.

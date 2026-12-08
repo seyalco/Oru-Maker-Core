@@ -9,7 +9,7 @@ description: >-
 
 # Static Subscription Feed Publishing (`oru-feed.json`)
 
-Read [../../docs/format-spec.md](../../docs/format-spec.md) (Section 4: `oru-feed.json` v1) and [../../docs/foundation/005-static-feed-publishing-and-gpl.md](../../docs/foundation/005-static-feed-publishing-and-gpl.md) first.
+Read [../../docs/format-spec.md](../../docs/format-spec.md) (Section 4: `oru-feed.json` v1), [../../docs/foundation/005-static-feed-publishing-and-gpl.md](../../docs/foundation/005-static-feed-publishing-and-gpl.md), and [../../docs/foundation/006-permissive-apache-2.0-licensing.md](../../docs/foundation/006-permissive-apache-2.0-licensing.md) first.
 
 ## Implementation Procedure
 

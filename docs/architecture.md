@@ -47,7 +47,7 @@ flowchart TB
 | `crates/oru-maker-cli` | Headless CLI (`init`, `import`, `check`, `pack`, `unpack`, `inspect`, `feed`, `tui`) with `--json` output for CI pipelines, GitHub Actions, and AI agents. |
 | `crates/oru-maker-tui` | Full-terminal interactive interface (`ratatui` + `crossterm`) for browsing project audit reports, editing manifest metadata, triggering builds, and updating subscription feeds over SSH or local terminals. |
 | `apps/maker-gui` | Lightweight cross-platform desktop GUI (**Tauri v2**) offering drag-and-drop Astro folder import, visual `manifest.json` & TOC editor, embedded live preview (`window.oru` simulator), one-click `.oru` / `.html` export, and subscription feed/QR generator. |
-| `packages/oru-astro` | Optional NPM package (`@oru/astro`) providing an Astro integration (auto-configuring relative asset paths and emitting `oru.config.json` hints) plus accessible MDX components (`<Quiz>`, `<Spoiler>`, `<CodeBlock>`, `<Math>`, `<WikiLink>`, `<MediaCard>`) and `window.oru` -> `localStorage` fallback helpers (MIT/0BSD licensed so bundled book output has zero license friction). |
+| `packages/oru-astro` | Optional NPM package (`@oru/astro`, Apache-2.0) providing an Astro integration (auto-configuring relative asset paths and emitting `oru.config.json` hints) plus accessible MDX components (`<Quiz>`, `<Spoiler>`, `<CodeBlock>`, `<Math>`, `<WikiLink>`, `<MediaCard>`) and `window.oru` -> `localStorage` fallback helpers. |
 | `templates/` | Ready-to-use bilingual (`fa` RTL + `en` LTR) starter templates: `course` (interactive lessons + quizzes), `novel` (serialized chapters + typography + feed preset), and `wiki` (interlinked knowledge base + hover previews). |
 
 ---
