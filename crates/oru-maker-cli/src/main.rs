@@ -1,8 +1,8 @@
 use clap::{Parser, Subcommand, ValueEnum};
 use oru_maker_core::{
-    audit_and_prepare_site, feed_init, feed_update, feed_verify, inspect_astro_project,
-    inspect_oru, pack_astro_project, scaffold_template, subscribe_deep_link, unpack_oru,
-    FeedInitOptions, FeedUpdateOptions, PackOptions, TemplateKind,
+    audit_and_prepare_site, export_sync_tree, feed_init, feed_update, feed_verify,
+    inspect_astro_project, inspect_oru, pack_astro_project, scaffold_template, subscribe_deep_link,
+    unpack_oru, FeedInitOptions, FeedUpdateOptions, PackOptions, TemplateKind,
 };
 use serde::Serialize;
 use std::path::PathBuf;
@@ -79,6 +79,9 @@ enum Commands {
         /// Override published_at timestamp (RFC 3339 UTC) for deterministic CI builds.
         #[arg(long)]
         timestamp: Option<String>,
+        /// Also export content-addressed delta sync tree (`oru-sync.json` + `objects/`).
+        #[arg(long)]
+        sync_dir: Option<PathBuf>,
     },
     /// Inspect an existing .oru archive (manifest, Deflate/STORE stats, SHA-256).
     Inspect {
@@ -142,6 +145,12 @@ enum FeedCommands {
         /// Allow overwriting an existing edition with a different SHA-256.
         #[arg(long)]
         force: bool,
+        /// Optional public URL to `oru-sync.json` for content-addressed delta sync.
+        #[arg(long)]
+        sync_manifest_url: Option<String>,
+        /// Optional local directory where `oru-sync.json` + `objects/` will be exported and hashed.
+        #[arg(long)]
+        sync_dir: Option<PathBuf>,
     },
     /// Validate oru-feed.json schema and optionally verify local .oru artifacts against SHA-256.
     Verify {
@@ -239,6 +248,7 @@ fn run(cli: Cli) -> Result<(), String> {
             single_html,
             allow_origins,
             timestamp,
+            sync_dir,
         } => {
             let info = inspect_astro_project(&project).map_err(|e| e.to_string())?;
             let output_oru =
@@ -252,8 +262,16 @@ fn run(cli: Cli) -> Result<(), String> {
                 deterministic_timestamp: timestamp,
             };
             let res = pack_astro_project(&opts).map_err(|e| e.to_string())?;
+            let sync_report = if let Some(sdir) = sync_dir {
+                Some(export_sync_tree(&res.output_oru, &sdir).map_err(|e| e.to_string())?)
+            } else {
+                None
+            };
             if cli.json {
-                print_json(&res)?;
+                print_json(&serde_json::json!({
+                    "pack": res,
+                    "sync": sync_report,
+                }))?;
             } else {
                 println!("Packed: {}", res.output_oru.display());
                 println!("  ID:          {}", res.audit.manifest.id);
@@ -270,6 +288,15 @@ fn run(cli: Cli) -> Result<(), String> {
                         html.output_html.display(),
                         html.size_bytes,
                         html.inlined_assets
+                    );
+                }
+                if let Some(sr) = &sync_report {
+                    println!(
+                        "  Delta Sync:  {} ({} new / {} reused objects, {} new bytes)",
+                        sr.sync_manifest_path.display(),
+                        sr.new_objects,
+                        sr.reused_objects,
+                        sr.new_bytes
                     );
                 }
             }
@@ -340,13 +367,23 @@ fn run(cli: Cli) -> Result<(), String> {
                 download_url,
                 changelog,
                 force,
+                sync_manifest_url,
+                sync_dir,
             } => {
+                let sync_manifest_sha256 = if let Some(sdir) = sync_dir {
+                    let rep = export_sync_tree(&oru, &sdir).map_err(|e| e.to_string())?;
+                    Some(rep.sync_manifest_sha256)
+                } else {
+                    None
+                };
                 let updated = feed_update(&FeedUpdateOptions {
                     feed_path: feed.clone(),
                     oru_path: oru,
                     download_url,
                     changelog,
                     force,
+                    sync_manifest_url,
+                    sync_manifest_sha256,
                 })
                 .map_err(|e| e.to_string())?;
                 if cli.json {
