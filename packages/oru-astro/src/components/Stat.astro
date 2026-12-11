@@ -1,0 +1,15 @@
+---
+interface Props { value: string; label: string; note?: string; }
+const { value, label, note } = Astro.props;
+---
+<div class="oru-stat">
+  <div class="oru-stat-val">{value}</div>
+  <div class="oru-stat-lbl">{label}</div>
+  {note && <div class="oru-stat-note">{note}</div>}
+</div>
+<style>
+  .oru-stat { background: var(--surface-2, #f1f5f9); border: 1px solid var(--border, #e2e8f0); border-radius: 0.75rem; padding: 0.8rem; text-align: center; }
+  .oru-stat-val { font-size: 1.4rem; font-weight: 800; color: var(--accent, #6366f1); }
+  .oru-stat-lbl { font-size: 0.82rem; font-weight: 600; margin-block-start: 0.2rem; }
+  .oru-stat-note { font-size: 0.74rem; opacity: 0.7; }
+</style>

@@ -1,0 +1,13 @@
+---
+interface Props { tone?: 'accent' | 'success' | 'warning' | 'danger' | 'muted'; }
+const { tone = 'accent' } = Astro.props;
+---
+<span class={`oru-badge badge-${tone}`}><slot /></span>
+<style>
+  .oru-badge { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 0.08rem 0.48rem; border-radius: 999px; vertical-align: middle; }
+  .badge-accent { background: rgba(99, 102, 241, 0.18); color: #6366f1; }
+  .badge-success { background: rgba(22, 163, 74, 0.18); color: #16a34a; }
+  .badge-warning { background: rgba(245, 158, 11, 0.2); color: #d97706; }
+  .badge-danger { background: rgba(220, 38, 38, 0.18); color: #dc2626; }
+  .badge-muted { background: rgba(148, 163, 184, 0.18); color: #64748b; }
+</style>

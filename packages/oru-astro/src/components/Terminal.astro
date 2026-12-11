@@ -1,0 +1,18 @@
+---
+interface Props { title?: string; }
+const { title = 'terminal' } = Astro.props;
+---
+<div class="oru-terminal" dir="ltr">
+  <div class="oru-term-bar"><span class="term-dots"><i></i><i></i><i></i></span><span>{title}</span></div>
+  <pre><code><slot /></code></pre>
+</div>
+<style>
+  .oru-terminal { border-radius: 0.75rem; overflow: hidden; background: #090d16; color: #e2e8f0; margin-block: 0.75rem; border: 1px solid #1e293b; }
+  .oru-term-bar { display: flex; align-items: center; gap: 0.55rem; padding: 0.4rem 0.8rem; background: #111827; font-size: 0.78rem; color: #94a3b8; }
+  .term-dots { display: inline-flex; gap: 0.3rem; }
+  .term-dots i { display: inline-block; inline-size: 0.58rem; block-size: 0.58rem; border-radius: 999px; }
+  .term-dots i:nth-child(1) { background: #ef4444; }
+  .term-dots i:nth-child(2) { background: #f59e0b; }
+  .term-dots i:nth-child(3) { background: #22c55e; }
+  .oru-terminal pre { margin: 0; padding: 0.8rem 1rem; overflow-x: auto; font-size: 0.85rem; }
+</style>

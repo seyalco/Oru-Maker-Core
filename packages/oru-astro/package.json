@@ -1,7 +1,7 @@
 {
   "name": "@oru/astro",
-  "version": "0.1.0",
-  "description": "Zero-lock-in Astro components and window.oru capability bridge (with browser localStorage fallback) for .oru interactive books.",
+  "version": "0.2.0",
+  "description": "Zero-lock-in Astro components and window.oru capability bridge (with browser localStorage fallback) for .oru interactive books and Oru Studio MDX parity.",
   "license": "Apache-2.0",
   "type": "module",
   "exports": {
@@ -10,6 +10,17 @@
     "./Spoiler.astro": "./src/components/Spoiler.astro",
     "./CodeBlock.astro": "./src/components/CodeBlock.astro",
     "./WikiLink.astro": "./src/components/WikiLink.astro",
-    "./ThemeToggle.astro": "./src/components/ThemeToggle.astro"
+    "./ThemeToggle.astro": "./src/components/ThemeToggle.astro",
+    "./Callout.astro": "./src/components/Callout.astro",
+    "./QuoteFrame.astro": "./src/components/QuoteFrame.astro",
+    "./Takeaway.astro": "./src/components/Takeaway.astro",
+    "./Accordion.astro": "./src/components/Accordion.astro",
+    "./Stat.astro": "./src/components/Stat.astro",
+    "./Progress.astro": "./src/components/Progress.astro",
+    "./Terminal.astro": "./src/components/Terminal.astro",
+    "./Definition.astro": "./src/components/Definition.astro",
+    "./Highlight.astro": "./src/components/Highlight.astro",
+    "./Badge.astro": "./src/components/Badge.astro",
+    "./Kbd.astro": "./src/components/Kbd.astro"
   }
 }

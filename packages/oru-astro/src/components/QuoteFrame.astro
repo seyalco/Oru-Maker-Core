@@ -1,0 +1,16 @@
+---
+interface Props {
+  variant?: 'glow' | 'minimal';
+  author?: string;
+}
+const { variant = 'glow', author } = Astro.props;
+---
+<blockquote class={`oru-quote quote-${variant}`} dir="auto">
+  <div class="quote-body"><slot /></div>
+  {author && <cite>— {author}</cite>}
+</blockquote>
+<style>
+  .oru-quote { margin: 0.75rem 0; padding: 0.9rem 1.15rem; border-radius: 0.8rem; border-inline-start: 4px solid var(--accent, #6366f1); background: rgba(99, 102, 241, 0.08); }
+  .quote-minimal { background: transparent; padding-block: 0.35rem; }
+  .oru-quote cite { display: block; margin-block-start: 0.35rem; opacity: 0.75; font-size: 0.85rem; }
+</style>

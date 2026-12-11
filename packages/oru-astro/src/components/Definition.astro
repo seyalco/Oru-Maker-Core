@@ -1,0 +1,13 @@
+---
+interface Props { term: string; }
+const { term } = Astro.props;
+---
+<dl class="oru-definition" dir="auto">
+  <dt>📖 {term}</dt>
+  <dd><slot /></dd>
+</dl>
+<style>
+  .oru-definition { background: var(--surface-2, #f1f5f9); border: 1px solid var(--border, #e2e8f0); border-radius: 0.75rem; padding: 0.75rem 0.95rem; margin-block: 0.65rem; }
+  .oru-definition dt { font-weight: 700; margin-block-end: 0.25rem; }
+  .oru-definition dd { margin: 0; opacity: 0.82; }
+</style>

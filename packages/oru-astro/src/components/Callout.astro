@@ -1,0 +1,20 @@
+---
+interface Props {
+  type?: 'tip' | 'note' | 'warning' | 'important' | 'success';
+  title?: string;
+}
+const { type = 'note', title } = Astro.props;
+const icons: Record<string, string> = { tip: '💡', note: 'ℹ️', warning: '⚠️', important: '❗', success: '✅' };
+---
+<aside class={`oru-callout callout-${type}`} dir="auto">
+  <div class="callout-title">{icons[type] ?? 'ℹ️'} {title ?? type}</div>
+  <div class="callout-body"><slot /></div>
+</aside>
+<style>
+  .oru-callout { border-inline-start: 4px solid var(--accent, #6366f1); background: var(--surface-2, #f1f5f9); border-radius: 0.65rem; padding: 0.8rem 1rem; margin-block: 0.7rem; }
+  .callout-tip { border-inline-start-color: #10b981; }
+  .callout-warning { border-inline-start-color: #f59e0b; }
+  .callout-important { border-inline-start-color: #ef4444; }
+  .callout-success { border-inline-start-color: #16a34a; }
+  .callout-title { font-weight: 700; margin-block-end: 0.3rem; }
+</style>

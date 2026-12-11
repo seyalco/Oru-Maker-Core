@@ -1,0 +1,13 @@
+---
+interface Props { color?: 'yellow' | 'green' | 'blue' | 'pink' | 'purple'; }
+const { color = 'yellow' } = Astro.props;
+---
+<mark class={`oru-hl hl-${color}`}><slot /></mark>
+<style>
+  .oru-hl { padding: 0.05rem 0.3rem; border-radius: 0.28rem; color: inherit; }
+  .hl-yellow { background: rgba(250, 204, 21, 0.34); }
+  .hl-green { background: rgba(34, 197, 94, 0.25); }
+  .hl-blue { background: rgba(59, 130, 246, 0.25); }
+  .hl-pink { background: rgba(236, 72, 153, 0.25); }
+  .hl-purple { background: rgba(168, 85, 247, 0.25); }
+</style>

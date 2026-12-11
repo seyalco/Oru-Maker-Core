@@ -1,0 +1,13 @@
+---
+interface Props { title?: string; open?: boolean; }
+const { title = 'Details', open = false } = Astro.props;
+---
+<details class="oru-accordion" open={open} dir="auto">
+  <summary>{title}</summary>
+  <div class="oru-accordion-body"><slot /></div>
+</details>
+<style>
+  .oru-accordion { background: var(--surface-2, #f1f5f9); border: 1px solid var(--border, #e2e8f0); border-radius: 0.7rem; padding: 0.6rem 0.9rem; margin-block: 0.6rem; }
+  .oru-accordion summary { cursor: pointer; font-weight: 600; }
+  .oru-accordion-body { margin-block-start: 0.5rem; padding-block-start: 0.45rem; border-block-start: 1px solid var(--border, #e2e8f0); }
+</style>

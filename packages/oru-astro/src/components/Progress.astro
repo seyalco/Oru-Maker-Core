@@ -1,0 +1,15 @@
+---
+interface Props { label?: string; value: number; max?: number; }
+const { label = 'Progress', value, max = 100 } = Astro.props;
+const pct = Math.round(Math.min(100, Math.max(0, (value / (max || 100)) * 100)));
+---
+<div class="oru-progress">
+  <div class="oru-progress-head"><span>{label}</span><strong>{pct}%</strong></div>
+  <div class="oru-progress-track"><div class="oru-progress-fill" style={`width:${pct}%`}></div></div>
+</div>
+<style>
+  .oru-progress { margin-block: 0.7rem; }
+  .oru-progress-head { display: flex; justify-content: space-between; font-size: 0.84rem; margin-block-end: 0.28rem; }
+  .oru-progress-track { block-size: 0.58rem; background: var(--surface-2, #f1f5f9); border-radius: 999px; overflow: hidden; border: 1px solid var(--border, #e2e8f0); }
+  .oru-progress-fill { block-size: 100%; background: var(--accent, #6366f1); border-radius: 999px; }
+</style>
