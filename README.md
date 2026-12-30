@@ -3,7 +3,7 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg?style=flat-square)](LICENSE)
 [![Format: .oru v1](https://img.shields.io/badge/Format-.oru%20v1-0ea5e9?style=flat-square)](docs/format-spec.md)
 [![Desktop Studio: Oru Studio](https://img.shields.io/badge/Studio-Oru--Studio-10b981?style=flat-square)](https://github.com/seyalco/Oru-Studio)
-[![Reader: Oru Viewer](https://img.shields.io/badge/Reader-Oru--Viewer-6366f1?style=flat-square)](https://github.com/seyalco/Oru-Viewer)
+[![Viewer Core: Oru Viewer Core](https://img.shields.io/badge/Viewer_Core-Oru--Viewer--Core-6366f1?style=flat-square)](https://github.com/seyalco/Oru-Viewer-Core)
 
 > **Headless Rust core library, CLI (`--json`), TUI (`ratatui`), and `@oru/astro` kit that turn Astro projects into stream-ready `.oru` interactive books, standalone `.html` exports, and static `oru-feed.json` subscription feeds.**
 
@@ -11,7 +11,7 @@
 
 Companion repositories in the Oru ecosystem:
 - **[Oru Studio](https://github.com/seyalco/Oru-Studio)** — Zero-friction standalone desktop authoring app & hackable base Astro book template for non-technical creators (powered by `Oru-Maker-Core`).
-- **[Oru Viewer](https://github.com/seyalco/Oru-Viewer)** — Cross-platform reader & subscription library for Linux, Windows, macOS, Android, and iOS.
+- **[Oru Viewer Core](https://github.com/seyalco/Oru-Viewer-Core)** — Reusable Rust viewer core & local streaming engine for reading `.oru` books (flagship end-user showcase: **[Oru Studio](https://github.com/seyalco/Oru-Studio)**).
 
 ---
 

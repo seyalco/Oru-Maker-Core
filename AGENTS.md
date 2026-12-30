@@ -4,7 +4,7 @@
 
 **Strict Repository Boundaries:**
 - **Do NOT build a desktop GUI inside this repository.** Visual book authoring, local media uploads, non-technical writing workflows, and standalone desktop UX belong exclusively to **[Oru-Studio](https://github.com/seyalco/Oru-Studio)**, which consumes `oru-maker-core` as its packaging engine.
-- Reading, library management, sidecar user annotations, and BYOK AI translation belong exclusively to **[Oru-Viewer](https://github.com/seyalco/Oru-Viewer)**.
+- Reusable reading, sidecar state, and BYOK AI translation core crates live in **[Oru-Viewer-Core](https://github.com/seyalco/Oru-Viewer-Core)** (with **[Oru-Studio](https://github.com/seyalco/Oru-Studio)** as the flagship desktop/Android end-user app).
 
 Before changing architecture, packaging rules, adapter boundaries, Astro project discovery, or feed schemas, read **[docs/foundation/](docs/foundation/README.md)** and **[docs/format-spec.md](docs/format-spec.md)**. If a proposed change conflicts with a recorded foundation decision, state the conflict explicitly and update that decision file in the same change—never bypass it silently.
 
@@ -45,4 +45,4 @@ Activate the matching skill in `skills/` (auto-discovered via `.agents/skills.js
 
 ## Cross-Repository Contract Synchronization
 
-`docs/format-spec.md` defines the shared `.oru` v1 wire contract between `Oru-Maker` and `Oru-Viewer`. Any schema extension must stay backward-compatible within `1.x` and must be updated in lockstep with `Oru-Viewer/docs/format-spec.md`.
+`docs/format-spec.md` defines the shared `.oru` v1 wire contract between `Oru-Maker-Core` and `Oru-Viewer-Core`. Any schema extension must stay backward-compatible within `1.x` and must be updated in lockstep with `Oru-Viewer-Core/docs/format-spec.md`.
