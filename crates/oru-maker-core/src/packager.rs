@@ -89,11 +89,22 @@ pub fn pack_dist_directory(
     dist_dir: &Path,
     opts: &PackOptions,
 ) -> Result<PackResult> {
-    let staging = std::env::temp_dir().join(format!(
-        "oru-maker-stage-{}-{}",
+    let unique = format!(
+        ".oru-maker-stage-{}-{}",
         std::process::id(),
         chrono::Utc::now().timestamp_nanos_opt().unwrap_or(0)
-    ));
+    );
+    let staging = opts
+        .output_oru
+        .parent()
+        .filter(|p| !p.as_os_str().is_empty())
+        .and_then(|parent| {
+            std::fs::create_dir_all(parent).ok()?;
+            let cand = parent.join(&unique);
+            std::fs::create_dir_all(&cand).ok()?;
+            Some(cand)
+        })
+        .unwrap_or_else(|| std::env::temp_dir().join(&unique));
     let staged_site = staging.join("site");
     let res = (|| -> Result<PackResult> {
         let mut audit =
